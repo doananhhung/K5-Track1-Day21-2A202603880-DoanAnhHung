@@ -86,13 +86,13 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Bài đã chọn: A / B / C <!-- Chọn một -->
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Họ và tên: Đoàn Anh Hùng
+- Mã học viên: 2A202603880
+- Bài đã chọn: A (Trợ lý đặt vé Nhà xe Đồng Hành)
+- Công cụ và model dùng cho Chat App v1 và v2: Phiên Chat App tách ngữ cảnh độc lập (không rò ground truth), cố định model **Gemini Flash** cho cả v1 và v2
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: Khớp 8/8 trường trích xuất đạt `0/24` (0.0%, chủ yếu hỏng `date` 4.2% và `missing` 20.8%), điểm trung bình Judge cho `reply` đạt `1.21/2.0`, độ ngắn gọn đạt `23/24` (95.8%) và có `1/24` lỗi nghiêm trọng (`A04` nhận giờ sai lịch `08:00`) nên chưa đạt Quality Bar.
+- Kết quả v2: Khớp 8/8 trường trích xuất đạt `24/24` (100.0%), điểm trung bình Judge cho `reply` đạt `2.00/2.0`, độ ngắn gọn đạt `24/24` (100.0%), `0/24` lỗi nghiêm trọng, cải thiện `24/24` ca và `0` ca thụt lùi trên toàn bộ dataset (gồm cả 12 ca nhóm nặng).
+- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: **Ship** vì `v2` vượt đủ cả 4 ngưỡng Quality Bar đã commit trước v1 (`C1 >= 85%`, `C2 >= 1.6`, `C3 >= 90%`, `Critical Failures = 0`) và không có ca thụt lùi nào ở nhóm nặng (`adversarial`, `ambiguous`, `failure_prone`), đồng thời đã bổ sung 3 ca mới (`A25`, `A26`, `A27`) thành dataset v1.1 để giám sát hồi quy cho các vòng tiếp theo.
