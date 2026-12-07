@@ -62,4 +62,7 @@ Các ngưỡng chất lượng tối thiểu để phát hành (Ship) được c
 
 ## Kiểm tra Judge
 
-Chưa chạy `v1`. Sau khi thu output `ket-qua/v1.csv` ở Bước 4, sẽ tự chấm tay 8 reply (gồm cả reply tốt lẫn reply hỏng) trước khi xem điểm Giám khảo, đối chiếu độ khớp `x/8` (ngưỡng tối thiểu `6/8`) và kiểm tra phân bố điểm 0/1/2 của Judge trước khi tin kết quả chấm.
+Đã thực hiện ở Bước 4 sau khi có output `ket-qua/v1.csv` (xem bảng chi tiết tại [4-analysis.md](./4-analysis.md)):
+
+- **Độ khớp với 8 reply chấm tay mù** (`A01`, `A03`, `A04`, `A05`, `A07`, `A13`, `A14`, `A19`, gồm 1 ca mức 0, 4 ca mức 1 và 3 ca mức 2): khớp **8/8 (100%)**, vượt ngưỡng tối thiểu `6/8` nên giữ nguyên rubric của Judge.
+- **Phân bố điểm Judge trên 24 ca v1:** Mức `0`: 1 ca (`A04`); Mức `1`: 17 ca; Mức `2`: 6 ca (`A03`, `A05`, `A18`, `A19`, `A20`, `A21`). Phân bố trải đủ cả 3 mức, không có dấu hiệu chấm lỏng tay về một giá trị duy nhất.
